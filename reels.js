@@ -7,7 +7,7 @@ window.REELS = [
   { id: 'spec-vertical', title: 'Vertical Spec Ads', category: 'Commercial collection', ratio: '9:16', duration: '01:23', src: 'videos/spec-ads-vertical.mp4', poster: 'posters/vertical-elephant.jpg' },
   { id: 'cinematic', title: 'Cinematic', category: 'Visual storytelling', ratio: '16:9', src: '' },
   { id: 'narrative', title: 'Narrative', category: 'Short films / Microdrama', ratio: '16:9', src: '' },
-  { id: 'automotive', title: 'Automotive', category: 'Spec commercial', ratio: '16:9', src: '' },
+  { id: 'phantom-ev', title: 'Phantom EV', category: 'Automotive / Spec ad', ratio: '2.35:1', aspect: '1920 / 816', duration: '00:58', src: 'videos/phantom-ev.mp4', poster: 'posters/phantom-ev.jpg', wide: true },
   { id: 'ugc', title: 'UGC & D2C', category: 'Commercial collection', ratio: '9:16', src: '' },
   { id: 'showreel', title: 'AI Filmmaking Showreel', category: 'Selected work', ratio: '16:9', src: '' }
 ];

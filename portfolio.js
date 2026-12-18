@@ -7,6 +7,7 @@ function reel(r){
   const portrait=r.ratio==='9:16';
   const article=make('article','reel'+(portrait?' portrait':'')+(r.wide?' wide':'')); article.id=r.id;
   const screen=make('div',portrait?'screen vertical':'screen');
+  if(r.aspect)screen.style.aspectRatio=r.aspect;
   const video=make('video'); video.controls=true; video.playsInline=true; video.preload='metadata'; video.src=r.src; video.setAttribute('aria-label',r.title+' video');
   if(r.poster)video.poster=r.poster;
   const error=make('p','error','This video format may not be supported by this browser.'); video.addEventListener('error',()=>screen.classList.add('failed'));
