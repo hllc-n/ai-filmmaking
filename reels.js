@@ -8,9 +8,9 @@ window.REELS = [
   { id: 'cinematic', group: 'cinematic', title: 'Cinematic', category: 'Visual storytelling', ratio: '16:9', src: '' },
   { id: 'phantom-ev', group: 'commercials', title: 'Phantom EV', category: 'Automotive / Spec ad', ratio: '2.35:1', aspect: '1920 / 816', duration: '00:58', src: 'videos/phantom-ev.mp4', poster: 'posters/phantom-ev.jpg', wide: true },
   { id: 'adidas', group: 'commercials', title: 'Adidas', category: 'Sportswear / Spec ad', ratio: '16:9', duration: '00:59', src: 'videos/adidas.mp4', poster: 'posters/adidas-jump.png', wide: true },
-  { id: 'daniel', group: 'narrative', title: 'Daniel 6:22', category: 'Narrative film', ratio: '16:9', duration: '01:23', src: 'videos/daniel.mp4', poster: 'posters/daniel-portrait.jpg', wide: true },
+  { id: 'daniel', group: 'narrative', title: 'Daniel 6:22', category: 'Narrative film', ratio: '16:9', duration: '01:23', src: 'videos/daniel.mp4', poster: 'posters/daniel-closeup.jpg', wide: true },
   { id: 'hinge-of-the-night', group: 'narrative', title: 'The Hinge of the Night', category: 'Narrative film', ratio: '2.35:1', aspect: '1920 / 816', duration: '01:36', src: 'videos/hinge.mp4', poster: 'posters/hinge-veil.jpg', wide: true },
-  { id: 'chronosville-iii', group: 'narrative', title: 'Chronosville / Chapter III', category: 'Gabriel Turner / Narrative film', ratio: '2.35:1', aspect: '1920 / 816', duration: '02:02', src: 'videos/chronosville.mp4', poster: 'posters/chronosville-car.jpg', wide: true },
+  { id: 'chronosville-iii', group: 'narrative', title: 'Chronosville / Chapter III', category: 'Gabriel Turner / Narrative film', ratio: '2.35:1', aspect: '1920 / 816', duration: '02:02', src: 'videos/chronosville.mp4', poster: 'posters/chronosville-car-v2.jpg', wide: true },
   { id: 'ugc', group: 'commercials', title: 'UGC & D2C', category: 'Commercial collection', ratio: '9:16', src: '' },
   { id: 'showreel', group: 'showreels', title: 'AI Filmmaking Showreel', category: 'Selected work', ratio: '16:9', src: '' }
 ];
