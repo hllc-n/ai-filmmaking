@@ -8,7 +8,7 @@ window.REELS = [
   { id: 'cinematic', group: 'cinematic', title: 'Cinematic', category: 'Visual storytelling', ratio: '16:9', src: '' },
   { id: 'narrative', group: 'narrative', title: 'Narrative', category: 'Short films / Microdrama', ratio: '16:9', src: '' },
   { id: 'phantom-ev', group: 'commercials', title: 'Phantom EV', category: 'Automotive / Spec ad', ratio: '2.35:1', aspect: '1920 / 816', duration: '00:58', src: 'videos/phantom-ev.mp4', poster: 'posters/phantom-ev.jpg', wide: true },
-  { id: 'adidas', group: 'commercials', title: 'Adidas', category: 'Sportswear / Spec ad', ratio: '16:9', duration: '00:59', src: 'videos/adidas.mp4', poster: 'posters/adidas-red.jpg', wide: true },
+  { id: 'adidas', group: 'commercials', title: 'Adidas', category: 'Sportswear / Spec ad', ratio: '16:9', duration: '00:59', src: 'videos/adidas.mp4', poster: 'posters/adidas-silhouette.jpg', wide: true },
   { id: 'ugc', group: 'commercials', title: 'UGC & D2C', category: 'Commercial collection', ratio: '9:16', src: '' },
   { id: 'showreel', group: 'showreels', title: 'AI Filmmaking Showreel', category: 'Selected work', ratio: '16:9', src: '' }
 ];
