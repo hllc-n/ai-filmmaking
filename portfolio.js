@@ -27,14 +27,23 @@ if(feature)document.querySelector('#featured').append(cards.get(feature.id));
 remaining.forEach(r=>grid.append(cards.get(r.id)));
 function filterWork(group){
   const matches=r=>group==='all'||r.group===group;
-  const showFeature=Boolean(feature&&matches(feature));
+  const showFeature=Boolean(group==='all'&&feature&&matches(feature));
+  if(feature){
+    const featureCard=cards.get(feature.id);
+    if(group==='commercials'&&matches(feature)){
+      const next=entries.slice(entries.indexOf(feature)+1).find(r=>r.group===group);
+      grid.insertBefore(featureCard,next?cards.get(next.id):null);
+    }else{
+      document.querySelector('#featured').append(featureCard);
+    }
+  }
   featureSection.hidden=!showFeature;
   let visible=0;
   entries.forEach(r=>{
     const card=cards.get(r.id),show=matches(r);
     card.hidden=!show;
     if(!show)card.querySelector('video').pause();
-    if(show && r!==feature)visible++;
+    if(show && !(showFeature && r===feature))visible++;
   });
   const selected=filters.find(b=>b.dataset.filter===group);
   filters.forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
