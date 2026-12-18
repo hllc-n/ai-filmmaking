@@ -18,3 +18,5 @@ header,footer{display:flex;justify-content:space-between;align-items:center;gap:
 .wordmark{position:relative;width:min(78vw,1000px);aspect-ratio:3.75;overflow:hidden;mix-blend-mode:screen}
 .wordmark img{position:absolute;width:213%;max-height:none;max-width:none;top:50%;left:50%;transform:translate(-50%,-52.5%)}
 .wordmark::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#0002 2px 3px);pointer-events:none}
+.about-entry{color:var(--dim);text-decoration:none}
+.about-entry:hover,.about-entry:focus-visible{color:var(--ink)}
