@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jean De Oliveira, AI filmmaker and visual director. Selected films and commercials by hll_c.">
+<meta name="theme-color" content="#090909">
+<title>Jean De Oliveira | AI Filmmaking</title>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="reels.js?v=9" defer></script>
+<script src="portfolio.js?v=5" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="./">JEAN DE OLIVEIRA<span>FILMMAKER / VISUAL DIRECTOR</span></a>
+  <nav aria-label="Main navigation"><a href="./">Home <span aria-hidden="true">↗</span></a><button type="button" id="theme" aria-pressed="false">Light mode</button></nav>
+</header>
+<main id="top">
+  <section class="archive-intro" aria-labelledby="main-title">
+    <div><h1 id="main-title">AI FILMMAKING<span class="period">.</span></h1>
+    <p>Commercials, cinematic experiments and visual storytelling.</p></div>
+    <button type="button" id="motion" class="mono" aria-pressed="false">Pause motion</button>
+  </section>
+  <div id="selected" class="filters" role="group" aria-label="Filter selected work">
+    <button type="button" class="filter" data-filter="all" aria-pressed="true">All work</button>
+    <button type="button" class="filter" data-filter="showreels" aria-pressed="false">Showreels</button>
+    <button type="button" class="filter" data-filter="commercials" aria-pressed="false">Commercials</button>
+    <button type="button" class="filter" data-filter="cinematic" aria-pressed="false">Cinematic</button>
+    <button type="button" class="filter" data-filter="narrative" aria-pressed="false">Narrative</button>
+  </div>
+  <section id="featured-section" class="programme" aria-labelledby="featured-heading">
+    <div class="section-heading"><h2 id="featured-heading">Featured compilation</h2><span class="mono">Perfume / Spec work</span></div>
+    <div id="featured"></div>
+  </section>
+  <section id="collection" class="programme" aria-labelledby="collection-heading">
+    <div class="section-heading"><h2 id="collection-heading">Selected work</h2><span id="count" class="mono" aria-live="polite"></span></div>
+    <div id="grid"></div>
+    <p id="empty-category" class="empty-category" hidden>New films coming soon.</p>
+  </section>
+</main>
+<footer><a class="brand" href="#top">JEAN DE OLIVEIRA<span>AI FILMMAKING / HLL_C</span></a><a class="mono" href="#top">Back to top ↑</a></footer>
+</div>
+<noscript><p class="noscript">Please enable JavaScript to view the film collection.</p></noscript>
+</body>
+</html>

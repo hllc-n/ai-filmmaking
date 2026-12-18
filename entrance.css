@@ -1,0 +1,20 @@
+:root{color-scheme:dark;--ink:#eeefea;--dim:#a1a39d;--line:#373b36;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.entrance{min-height:100vh;min-height:100svh;isolation:isolate;position:relative;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;padding:clamp(24px,4.4vw,70px)}
+.crt{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 43%,#161917 0%,#080909 49%,#000 85%)}
+.crt::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#0005 2px 3px);opacity:.55}
+.screen-frame{position:absolute;inset:clamp(10px,1.8vw,28px);border:1px solid #ffffff15;pointer-events:none}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;font:11px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.entrance-content{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(28px,6vh,70px);padding:30px 0}
+.wordmark{font-size:clamp(48px,13vw,200px);letter-spacing:-.08em;line-height:.9;margin:0;font-weight:900;color:var(--ink);filter:drop-shadow(1px 0 #f1e4dc22) drop-shadow(-1px 0 #acd7cf22);text-align:center}
+.wordmark img{display:block;width:min(78vw,1000px);height:auto;max-height:46vh;object-fit:contain}
+.enter{display:flex;align-items:center;justify-content:space-between;gap:clamp(38px,9vw,100px);padding:16px 19px;border:1px solid #888c82;color:var(--ink);text-decoration:none;font:12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.1em;transition:background .2s,color .2s,border .2s}
+.enter span{font-size:17px}
+.enter:hover,.enter:focus-visible{background:var(--ink);color:#050505;border-color:var(--ink);outline-offset:5px}
+@media(max-width:600px){header,footer{font-size:9px;letter-spacing:.07em}footer span:last-child{display:none}.entrance-content{gap:36px}.enter{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.enter{transition:none}}
+/* Frame the existing artwork without altering the logo's original proportions. */
+.wordmark{position:relative;width:min(78vw,1000px);aspect-ratio:3.75;overflow:hidden;mix-blend-mode:screen}
+.wordmark img{position:absolute;width:213%;max-height:none;max-width:none;top:50%;left:50%;transform:translate(-50%,-52.5%)}
+.wordmark::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#0002 2px 3px);pointer-events:none}

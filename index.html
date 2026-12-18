@@ -3,48 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Jean De Oliveira, AI filmmaker and visual director. Selected films and commercials by hll_c.">
-<meta name="theme-color" content="#090909">
-<title>Jean De Oliveira | AI Filmmaking</title>
-<link rel="stylesheet" href="style.css?v=4">
-<script src="reels.js?v=8" defer></script>
-<script src="portfolio.js?v=5" defer></script>
+<meta name="description" content="HLLC_N, the AI filmmaking portfolio of Jean De Oliveira.">
+<meta name="theme-color" content="#050505">
+<title>HLLC_N | Jean De Oliveira | AI Filmmaking</title>
+<link rel="stylesheet" href="entrance.css?v=1">
+<script>
+  // Preserve direct links to films shared before the archive acquired its own page.
+  if(location.hash && location.hash!=='#top') location.replace('films.html'+location.hash);
+</script>
 </head>
 <body>
-<div class="wrap">
-<header class="masthead">
-  <a class="brand" href="#top">JEAN DE OLIVEIRA<span>FILMMAKER / VISUAL DIRECTOR</span></a>
-  <nav aria-label="Main navigation"><a href="#selected">Films <span aria-hidden="true">↘</span></a><button type="button" id="theme" aria-pressed="false">Light mode</button></nav>
-</header>
-<main id="top">
-  <section class="hero" aria-labelledby="main-title">
-    <div class="exposure" aria-hidden="true"><div class="beam"></div><div class="scan"></div></div>
-    <div class="hero-top"><span class="mono">HLL_C / SELECTED WORK</span><button type="button" id="motion" class="mono" aria-pressed="false">Pause motion</button></div>
-    <h1 id="main-title"><span>AI</span><span>FILMMAKING<span class="period">.</span></span></h1>
-    <div class="hero-bottom">
-      <p>Commercials, cinematic experiments and visual storytelling.</p>
-      <a class="screen-link mono" href="#selected"><span class="signal" aria-hidden="true"></span> Explore work <span aria-hidden="true">↓</span></a>
-    </div>
+<main class="entrance">
+  <div class="crt" aria-hidden="true"></div>
+  <div class="screen-frame" aria-hidden="true"></div>
+  <header><span>JEAN DE OLIVEIRA</span><span>AI FILMMAKING</span></header>
+  <section class="entrance-content" aria-label="HLLC_N">
+    <h1 class="wordmark"><img src="posters/hllc-logo.jpg" alt="HLLC_N"></h1>
+    <a class="enter" href="films.html">Enter film archive <span aria-hidden="true">↗</span></a>
   </section>
-  <div id="selected" class="filters" role="group" aria-label="Filter selected work">
-    <button type="button" class="filter" data-filter="all" aria-pressed="true">All work</button>
-    <button type="button" class="filter" data-filter="showreels" aria-pressed="false">Showreels</button>
-    <button type="button" class="filter" data-filter="commercials" aria-pressed="false">Commercials</button>
-    <button type="button" class="filter" data-filter="cinematic" aria-pressed="false">Cinematic</button>
-    <button type="button" class="filter" data-filter="narrative" aria-pressed="false">Narrative</button>
-  </div>
-  <section id="featured-section" class="programme" aria-labelledby="featured-heading">
-    <div class="section-heading"><h2 id="featured-heading">Featured compilation</h2><span class="mono">Perfume / Spec work</span></div>
-    <div id="featured"></div>
-  </section>
-  <section id="collection" class="programme" aria-labelledby="collection-heading">
-    <div class="section-heading"><h2 id="collection-heading">Selected work</h2><span id="count" class="mono" aria-live="polite"></span></div>
-    <div id="grid"></div>
-    <p id="empty-category" class="empty-category" hidden>New films coming soon.</p>
-  </section>
+  <footer><span>Commercials / Cinema / Narrative</span></footer>
 </main>
-<footer><a class="brand" href="#top">JEAN DE OLIVEIRA<span>AI FILMMAKING / HLL_C</span></a><a class="mono" href="#top">Back to top ↑</a></footer>
-</div>
-<noscript><p class="noscript">Please enable JavaScript to view the film collection.</p></noscript>
 </body>
 </html>

@@ -94,3 +94,9 @@ body.motion-paused .beam,body.motion-paused .scan { animation-play-state:paused;
   .filter { font-size:13px; padding:12px 0 10px; }
   .reel { scroll-margin-top:130px; }
 }
+
+/* Compact archive header, separate from the entrance. */
+.archive-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:clamp(55px,9vw,130px) 0 clamp(34px,5vw,80px)}
+.archive-intro h1{font-size:clamp(38px,7vw,128px);line-height:.9;letter-spacing:-.075em;margin:0 0 18px;font-weight:900}
+.archive-intro p{margin:0;color:var(--muted);max-width:48ch}
+@media(max-width:760px){.archive-intro{align-items:flex-start;flex-direction:column;gap:16px}.archive-intro h1{font-size:clamp(35px,8.5vw,70px)}}
