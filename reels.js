@@ -1,6 +1,7 @@
 // Add the URL and metadata when a new reel is ready. Draft entries stay hidden.
+window.REEL_CREATOR = 'hll_c';
 window.REELS = [
-  { id: 'orage', title: 'Orage', category: 'Perfume / Spec commercial', ratio: '16:9', duration: '02:23', src: 'videos/orage-perfume.mp4', featured: true },
+  { id: 'orage', title: 'Orage', category: 'Perfume spec ads / Compilation', ratio: '16:9', duration: '02:23', src: 'videos/orage-perfume.mp4', featured: true },
   { id: 'spec-landscape', title: 'Spec Ads', category: 'Commercial collection', ratio: '16:9', duration: '01:16', src: 'videos/spec-ads-landscape.mp4' },
   { id: 'spec-vertical', title: 'Vertical Spec Ads', category: 'Commercial collection', ratio: '9:16', duration: '01:23', src: 'videos/spec-ads-vertical.mp4' },
   { id: 'cinematic', title: 'Cinematic', category: 'Visual storytelling', ratio: '16:9', src: '' },
