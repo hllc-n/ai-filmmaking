@@ -16,10 +16,40 @@ function reel(r){
   const caption=make('div','caption'); const title=make('div'); title.append(make('h3','',r.title),make('p','',r.category),make('p','credit','Created by '+(r.creator || window.REEL_CREATOR)));
   const meta=make('div','meta',[r.ratio,r.duration].filter(Boolean).join(' / ')); caption.append(title,meta); article.append(caption,screen); return article;
 }
-if(feature)document.querySelector('#featured').append(reel(feature)); else document.querySelector('#selected').hidden=true;
-remaining.forEach(r=>document.querySelector('#grid').append(reel(r)));
-if(!remaining.length)document.querySelector('#collection').hidden=true;
-document.querySelector('#count').textContent=remaining.length+' '+(remaining.length===1?'reel':'reels');
+const featureSection=document.querySelector('#featured-section');
+const collection=document.querySelector('#collection');
+const grid=document.querySelector('#grid');
+const empty=document.querySelector('#empty-category');
+const count=document.querySelector('#count');
+const filters=[...document.querySelectorAll('.filter')];
+const cards=new Map(entries.map(r=>[r.id,reel(r)]));
+if(feature)document.querySelector('#featured').append(cards.get(feature.id));
+remaining.forEach(r=>grid.append(cards.get(r.id)));
+function filterWork(group){
+  const matches=r=>group==='all'||r.group===group;
+  const showFeature=Boolean(feature&&matches(feature));
+  featureSection.hidden=!showFeature;
+  let visible=0;
+  entries.forEach(r=>{
+    const card=cards.get(r.id),show=matches(r);
+    card.hidden=!show;
+    if(!show)card.querySelector('video').pause();
+    if(show && r!==feature)visible++;
+  });
+  const selected=filters.find(b=>b.dataset.filter===group);
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
+  collection.hidden=showFeature&&!visible;
+  collection.classList.toggle('without-feature',!showFeature);
+  document.querySelector('#collection-heading').textContent=group==='all'?'Selected work':selected.textContent;
+  empty.hidden=showFeature||visible>0;
+  grid.classList.toggle('single',visible===1);
+  count.textContent=visible+' '+(visible===1?'film':'films');
+  if(group!=='all' && !document.body.classList.contains('motion-paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    for(const element of [featureSection,collection]){if(!element.hidden)element.animate([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'});}
+  }
+}
+filters.forEach(b=>b.addEventListener('click',()=>filterWork(b.dataset.filter)));
+filterWork('all');
 const toggle=document.querySelector('#theme');
 let light=false; try{light=localStorage.getItem('portfolio-theme')==='light';}catch{}
 function setTheme(){document.body.classList.toggle('light',light);toggle.textContent=light?'Dark mode':'Light mode';toggle.setAttribute('aria-pressed',String(light));}

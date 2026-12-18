@@ -77,3 +77,20 @@ body.motion-paused .beam,body.motion-paused .scan { animation-play-state:paused;
   footer{align-items:flex-start;}
 }
 @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} .beam,.scan {animation:none!important;} }
+
+/* The programme filters remain accessible while browsing films. */
+[hidden] { display:none !important; }
+.filters { position:sticky; top:0; z-index:4; display:flex; flex-wrap:wrap; align-items:center; gap:0 clamp(16px,3vw,46px); padding:0 0 2px; margin-bottom:clamp(28px,4vw,52px); background:var(--bg); border-top:1px solid var(--line); border-bottom:1px solid var(--line); scroll-margin-top:0; }
+.filter { appearance:none; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--muted); font-weight:800; font-size:clamp(12px,1.3vw,18px); text-transform:uppercase; letter-spacing:-.02em; line-height:1.2; padding:16px 0 14px; white-space:nowrap; }
+.filter:hover { color:var(--fg); }
+.filter[aria-pressed="true"] { color:var(--accent); border-bottom-color:var(--accent); }
+.filter:focus-visible { outline-offset:2px; }
+#collection.without-feature { margin-top:0; }
+#grid.single .reel { grid-column:1 / -1; }
+.empty-category { margin:0; padding:40px 0 70px; color:var(--muted); font-size:17px; }
+.reel { scroll-margin-top:105px; }
+@media (max-width:760px) {
+  .filters { gap:0 20px; margin-bottom:30px; }
+  .filter { font-size:13px; padding:12px 0 10px; }
+  .reel { scroll-margin-top:130px; }
+}
