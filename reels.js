@@ -1,7 +1,7 @@
 // Add the URL and metadata when a new reel is ready. Draft entries stay hidden.
 window.REEL_CREATOR = 'hll_c';
 window.REELS = [
-  { id: 'orage', group: 'commercials', title: 'Orage', category: 'Perfume spec ads / Compilation', ratio: '16:9', duration: '02:23', src: 'videos/orage-perfume.mp4', poster: 'posters/orage-bw.jpg', featured: true },
+  { id: 'orage', group: 'commercials', title: 'Orage', category: 'Perfume spec ads / Compilation', ratio: '16:9', duration: '02:23', src: 'videos/orage-perfume.mp4', poster: 'posters/orage-portrait.jpg', featured: true },
   { id: 'par-defaut', group: 'cinematic', title: 'Par défaut', category: 'Experimental cinematic film', ratio: '16:9', duration: '02:13', src: 'videos/par-defaut-fixed.mp4', poster: 'posters/par-defaut-candle.jpg', wide: true },
   { id: 'spec-landscape', group: 'commercials', title: 'Spec Ads', category: 'Commercial collection', ratio: '16:9', duration: '01:16', src: 'videos/spec-ads-landscape.mp4', poster: 'posters/spec-ads-dog.jpg' },
   { id: 'spec-vertical', group: 'commercials', title: 'Vertical Spec Ads', category: 'Commercial collection', ratio: '9:16', duration: '01:23', src: 'videos/spec-ads-vertical.mp4', poster: 'posters/vertical-elephant.jpg' },
