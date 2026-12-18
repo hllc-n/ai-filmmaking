@@ -55,7 +55,8 @@ nav a:hover, footer a:hover, .screen-link:hover { color:var(--accent); }
 #collection { margin-top:clamp(80px,11vw,190px); }
 #grid { display:grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); align-items:start; gap:clamp(36px,6vw,100px) clamp(24px,4vw,64px); }
 #grid .caption h3 { font-size:clamp(25px,3.8vw,57px); }
-#grid .reel:nth-child(n+3) { border-top:1px solid var(--line); padding-top:24px; }
+#grid .wide { grid-column:1 / -1; }
+#grid .reel:not(.wide) { border-top:1px solid var(--line); padding-top:24px; }
 #grid .portrait .caption { max-width:390px; margin-inline:auto; }
 footer { margin-top:clamp(85px,12vw,190px); padding:24px 0 42px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:end; gap:18px; }
 footer .mono { color:var(--muted); }
