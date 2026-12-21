@@ -62,7 +62,7 @@ reduced.addEventListener('change',schedule);
 schedule();
 
 // Synthesise a small relay click, filtered snow and a decaying flyback tone.
-function switchSound(){
+function switchSound(tuner){
   const Audio=window.AudioContext||window.webkitAudioContext;
   if(!Audio)return;
   audio=new Audio({latencyHint:'interactive'});
@@ -94,6 +94,19 @@ function switchSound(){
   filter.frequency.setValueAtTime(3200,t);
   filter.frequency.exponentialRampToValueAtTime(740,t+.21);
   snow.connect(filter);
+  if(tuner){
+    // Spring releasing, two teeth of the dial and a heavier latch.
+    filter.frequency.setValueAtTime(1750,t);
+    filter.frequency.exponentialRampToValueAtTime(920,t+.13);
+    for(const [at,pitch,weight] of [[0,1.2,.62],[.048,1,.76],[.111,.79,1]]){
+      envelope(filter,at,.21*weight,.029);
+      tone(1280*pitch,670*pitch,at,.042*weight,.023);
+      tone(342*pitch,197*pitch,at+.002,.106*weight,.062);
+      tone(156*pitch,102*pitch,at+.005,.066*weight,.076);
+    }
+    snow.start(t);
+    return;
+  }
   envelope(filter,0,.24,.046);
   envelope(filter,.044,.095,.185);
   snow.start(t);
@@ -108,17 +121,21 @@ function restore(){
   if(audio){audio.close().catch(()=>{});audio=null;}
   schedule();
 }
-enter.addEventListener('click',event=>{
+function activate(event){
+  const link=event.currentTarget;
+  const tuner=link!==enter;
   if(event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey ||
      event.shiftKey || event.altKey || reduced.matches)return;
   event.preventDefault();
   if(navigation)return;
   navigation=setTimeout(()=>{
-    location.assign(enter.href);
+    location.assign(link.href);
     navigation=setTimeout(restore,1500);
-  },300);
+  },tuner?220:300);
   clearTimeout(timer);
-  document.body.classList.add('switch-off');
-  try{switchSound();}catch{} // A silent switch must still open the portfolio.
-});
+  if(!tuner)document.body.classList.add('switch-off');
+  try{switchSound(tuner);}catch{} // Keep navigation working even without audio.
+}
+enter.addEventListener('click',activate);
+document.querySelector('.about-entry').addEventListener('click',activate);
 window.addEventListener('pageshow',event=>{if(event.persisted)restore();});
