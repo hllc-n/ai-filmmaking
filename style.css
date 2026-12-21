@@ -56,6 +56,16 @@ nav a:hover, footer a:hover, .screen-link:hover { color:var(--accent); }
 .start-film::after { border:12px solid transparent; border-left:20px solid white; border-right:0; margin-left:5px; }
 .start-film:hover::before { background:var(--accent); }
 .start-film:focus-visible { outline-offset:-4px; }
+.film-sound {
+  position:absolute; top:6px; right:6px; z-index:1;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  min-height:44px; min-width:106px; padding:0 10px;
+  font:11px/1 var(--mono); letter-spacing:.06em; color:white;
+  border:0; background:linear-gradient(#080808dc,#080808dc) center/100% 32px no-repeat;
+}
+.film-sound::before { content:""; width:6px; height:6px; border:1px solid currentColor; border-radius:50%; }
+.film-sound[aria-pressed="true"]::before { border-color:#ff604f; background:#ff604f; }
+.film-sound:focus-visible { outline-offset:-2px; outline-color:white; }
 .screen .error { display:none; position:absolute; inset:0; color:white; background:#080808de; font-size:14px; padding:8px; text-align:center; }
 .screen.failed .error { display:flex; flex-wrap:wrap; align-content:center; align-items:center; justify-content:center; gap:8px 18px; }
 .screen .error span { width:100%; }

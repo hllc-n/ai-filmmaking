@@ -16,6 +16,26 @@ function reel(r){
   const start=make('button','start-film');
   start.type='button';
   start.setAttribute('aria-label','Play '+r.title);
+  const sound=make('button','film-sound');
+  sound.type='button';
+  sound.hidden=true;
+  sound.setAttribute('aria-label','Sound for '+r.title);
+  let lastVolume=1;
+  function syncSound(){
+    if(video.volume>0)lastVolume=video.volume;
+    const audible=!video.muted && video.volume>0;
+    sound.textContent=audible?'SOUND ON':'SOUND OFF';
+    sound.setAttribute('aria-pressed',String(audible));
+    sound.title=audible?'Mute':'Unmute';
+  }
+  sound.addEventListener('click',()=>{
+    const enable=video.muted || video.volume===0;
+    if(enable && video.volume===0)video.volume=lastVolume;
+    video.muted=!enable;
+    syncSound();
+  });
+  video.addEventListener('volumechange',syncSound);
+  video.addEventListener('ended',()=>{sound.hidden=true;});
   const error=make('div','error');
   error.setAttribute('role','alert');
   const message=make('span');
@@ -26,6 +46,7 @@ function reel(r){
   error.append(message,retry,direct);
   let attempt=0;
   function failed(){
+    sound.hidden=true;
     const code=video.error?.code;
     message.textContent=({
       2:'The connection was interrupted.',
@@ -50,9 +71,13 @@ function reel(r){
   start.addEventListener('click',play);
   retry.addEventListener('click',play);
   video.addEventListener('error',failed);
-  video.addEventListener('playing',()=>screen.classList.remove('failed'));
+  video.addEventListener('playing',()=>{
+    screen.classList.remove('failed');
+    syncSound();
+    sound.hidden=false;
+  });
   video.addEventListener('play',()=>{document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause();});});
-  screen.append(video,start,error);
+  screen.append(video,start,sound,error);
   const caption=make('div','caption'); const title=make('div'); title.append(make('h3','',r.title),make('p','',r.category),make('p','credit','Created by '+(r.creator || window.REEL_CREATOR)));
   const meta=make('div','meta',[r.ratio,r.duration].filter(Boolean).join(' / ')); caption.append(title,meta); article.append(caption,screen); return article;
 }
