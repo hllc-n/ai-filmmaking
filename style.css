@@ -68,7 +68,12 @@ nav a:hover, footer a:hover, .screen-link:hover { color:var(--accent); }
 #grid .reel:not(.wide) { border-top:1px solid var(--line); padding-top:24px; }
 #grid .portrait .caption { max-width:390px; margin-inline:auto; }
 footer { margin-top:clamp(85px,12vw,190px); padding:24px 0 42px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:end; gap:18px; }
-footer .mono { color:var(--muted); }
+footer > a.mono { color:var(--muted); }
+footer > a.mono:hover { color:var(--accent); }
+.contact { display:flex; flex-wrap:wrap; gap:0 clamp(16px,2.4vw,36px); font-style:normal; }
+.contact a, footer > a { display:inline-flex; align-items:center; gap:5px; min-height:44px; white-space:nowrap; }
+@media(max-width:800px){ footer { flex-direction:column; align-items:flex-start; gap:12px; } }
+@media(max-width:375px){ .contact { font-size:10px; gap:0 12px; letter-spacing:.03em; } }
 .noscript { padding:var(--gutter); }
 body.motion-paused .beam,body.motion-paused .scan { animation-play-state:paused; }
 @media (min-width:1920px) { .hero h1 {font-size:220px;} }
