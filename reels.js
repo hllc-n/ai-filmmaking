@@ -14,5 +14,5 @@ window.REELS = [
   { id: 'daniel', group: 'narrative', title: 'Daniel 6:22', category: 'Narrative film', ratio: '16:9', duration: '01:23', src: 'videos/daniel.mp4?v=2', poster: 'posters/daniel-gaze.jpg', wide: true },
   { id: 'chronosville-iii', group: 'narrative', title: 'Chronosville / Chapter III', category: 'Gabriel Turner / Narrative film', ratio: '2.35:1', aspect: '1920 / 816', duration: '02:02', src: 'videos/chronosville.mp4?v=3', poster: 'posters/chronosville-motel.jpg', wide: true },
   { id: 'hinge-of-the-night', group: 'narrative', title: 'The Hinge of the Night', category: 'Narrative film', ratio: '2.35:1', aspect: '1920 / 816', duration: '01:36', src: 'videos/hinge.mp4?v=3', poster: 'posters/hinge-veil.jpg', wide: true },
-  { id: 'ugc', group: 'commercials', title: 'UGC & D2C', category: 'Commercial collection', ratio: '9:16', src: '' },
+  { id: 'ugc', group: 'ugc', title: 'UGC & VSL', category: 'UGC & VSL', ratio: '9:16', src: '' },
 ];
