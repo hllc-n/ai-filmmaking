@@ -10,8 +10,8 @@ const messages=[
   'The transmission is watching you',
   'Your receiver is functioning correctly'
 ];
-// Set to 'videos/trailer.mp4' when the final cut is published.
-const trailer='';
+// Replace this silent loop independently of the complete portfolio films.
+const trailer='videos/trailer.mp4';
 let timer, next=0, navigation, audio;
 let paused=false;
 const film=document.createElement('video');
