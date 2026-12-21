@@ -70,6 +70,7 @@ function switchSound(){
   const t=audio.currentTime;
   function envelope(source,at,peak,duration){
     const gain=audio.createGain();
+    gain.gain.value=0;
     gain.gain.setValueAtTime(0,t+at);
     gain.gain.linearRampToValueAtTime(peak,t+at+.003);
     gain.gain.exponentialRampToValueAtTime(.00001,t+at+duration);
