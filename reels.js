@@ -1,5 +1,5 @@
 // Add the URL and metadata when a new reel is ready. Draft entries stay hidden.
-window.REEL_CREATOR = 'hll_c';
+window.REEL_CREATOR = 'hllc_n';
 window.REELS = [
   { id: 'cinematic-showreel-vol1', group: 'showreels', title: 'Cinematic Showreel / Vol. 1', category: 'Cinematic collection / 2026', ratio: '16:9', duration: '02:37', src: 'videos/cinematic-showreel-vol1.mp4?v=2', poster: 'posters/cinematic-showreel-fire.jpg', wide: true },
   { id: 'showreel', group: 'showreels', title: 'AI Filmmaking Showreel / 2025-2026', category: 'Selected work', ratio: '16:9', duration: '03:10', src: 'videos/ai-showreel-2025-2026.mp4?v=2', poster: 'posters/ai-showreel-reflections.jpg', wide: true },
