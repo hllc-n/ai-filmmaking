@@ -8,11 +8,51 @@ function reel(r){
   const article=make('article','reel'+(portrait?' portrait':'')+(r.wide?' wide':'')); article.id=r.id;
   const screen=make('div',portrait?'screen vertical':'screen');
   if(r.aspect)screen.style.aspectRatio=r.aspect;
-  const video=make('video'); video.controls=true; video.playsInline=true; video.preload='metadata'; video.src=r.src; video.setAttribute('aria-label',r.title+' video');
+  const video=make('video');
+  video.playsInline=true;
+  video.preload='none';
+  video.setAttribute('aria-label',r.title+' video');
   if(r.poster)video.poster=r.poster;
-  const error=make('p','error','This video format may not be supported by this browser.'); video.addEventListener('error',()=>screen.classList.add('failed'));
+  const start=make('button','start-film');
+  start.type='button';
+  start.setAttribute('aria-label','Play '+r.title);
+  const error=make('div','error');
+  error.setAttribute('role','alert');
+  const message=make('span');
+  const retry=make('button','','Retry');
+  retry.type='button';
+  const direct=make('a','','Open video');
+  direct.href=r.src;
+  error.append(message,retry,direct);
+  let attempt=0;
+  function failed(){
+    const code=video.error?.code;
+    message.textContent=({
+      2:'The connection was interrupted.',
+      3:'The browser could not decode this video.',
+      4:'The video is unavailable or unsupported.'
+    })[code] || 'Playback could not start.';
+    screen.classList.add('failed');
+    video.controls=false;
+    start.hidden=true;
+  }
+  function play(){
+    const current=++attempt;
+    screen.classList.remove('failed');
+    start.hidden=true;
+    video.controls=true;
+    // Keep source assignment and play inside the same tap for iOS.
+    video.src=r.src;
+    video.play().catch(e=>{
+      if(current===attempt && e.name!=='AbortError')failed();
+    });
+  }
+  start.addEventListener('click',play);
+  retry.addEventListener('click',play);
+  video.addEventListener('error',failed);
+  video.addEventListener('playing',()=>screen.classList.remove('failed'));
   video.addEventListener('play',()=>{document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause();});});
-  screen.append(video,error);
+  screen.append(video,start,error);
   const caption=make('div','caption'); const title=make('div'); title.append(make('h3','',r.title),make('p','',r.category),make('p','credit','Created by '+(r.creator || window.REEL_CREATOR)));
   const meta=make('div','meta',[r.ratio,r.duration].filter(Boolean).join(' / ')); caption.append(title,meta); article.append(caption,screen); return article;
 }
