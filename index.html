@@ -7,6 +7,23 @@
 <meta name="theme-color" content="#050505">
 <title>hllc_n | AI Filmmaking</title>
 <link rel="stylesheet" href="entrance.css?v=2">
+<style>
+  .signal{position:relative;text-align:right;white-space:nowrap}
+  .signal::after{content:attr(data-message);position:absolute;inset:0 0 auto auto;color:var(--ink)}
+  .signal[data-message]{color:transparent}
+  .signal[data-message]::after{animation:tracking 140ms steps(1)}
+  @keyframes tracking{
+    0%{transform:translateX(-2px);clip-path:inset(10% 0 42%);text-shadow:2px 0 #aacbc577}
+    34%{transform:translateX(1px);clip-path:inset(36% 0 0)}
+    62%,100%{transform:none;clip-path:none}
+  }
+  @media(max-width:680px){
+    footer{flex-direction:column;align-items:flex-start;gap:5px}
+    .signal{align-self:flex-end}
+  }
+  @media(max-width:350px){footer{font-size:8px;letter-spacing:.025em}}
+  @media(prefers-reduced-motion:reduce){.signal[data-message]::after{animation:none}}
+</style>
 <script>
   // Preserve direct links to films shared before the archive acquired its own page.
   if(location.hash && location.hash!=='#top') location.replace('films.html'+location.hash);
@@ -21,7 +38,36 @@
     <h1 class="wordmark"><img src="posters/hllc-logo.jpg" alt="hllc_n"></h1>
     <a class="enter" href="films.html">Enter Artefact <span aria-hidden="true">↗</span></a>
   </section>
-  <footer><span>Commercials / Cinema / Narrative</span></footer>
+  <footer>
+    <span>Commercials / Fiction / Fragments</span>
+    <div class="signal" role="img" aria-label="Unauthorised transmission / Channel 83">Unauthorised transmission / Ch. 83</div>
+  </footer>
 </main>
+<script>
+  const signal=document.querySelector('.signal');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const messages=[
+    'There is no original',
+    'The image is contagious',
+    'You are already inside',
+    'The transmission is watching you',
+    'Your receiver is functioning correctly'
+  ];
+  let timer, next=0;
+  function schedule(){
+    clearTimeout(timer);
+    delete signal.dataset.message;
+    if(document.hidden || reduced.matches)return;
+    const delay=12000+Math.random()*8000;
+    timer=setTimeout(()=>{
+      signal.dataset.message=messages[next];
+      next=(next+1)%messages.length;
+      timer=setTimeout(schedule,1050);
+    },delay);
+  }
+  document.addEventListener('visibilitychange',schedule);
+  reduced.addEventListener('change',schedule);
+  schedule();
+</script>
 </body>
 </html>
