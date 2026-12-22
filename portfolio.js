@@ -118,7 +118,7 @@ function filterWork(group){
   empty.hidden=showFeature||visible>0;
   grid.classList.toggle('single',visible===1);
   count.textContent=visible+' '+(visible===1?'film':'films');
-  if(group!=='all' && !document.body.classList.contains('motion-paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(group!=='all' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     for(const element of [featureSection,collection]){if(!element.hidden)element.animate([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'});}
   }
 }
@@ -128,9 +128,3 @@ const toggle=document.querySelector('#theme');
 let light=false; try{light=localStorage.getItem('portfolio-theme')==='light';}catch{}
 function setTheme(){document.body.classList.toggle('light',light);toggle.textContent=light?'Dark mode':'Light mode';toggle.setAttribute('aria-pressed',String(light));}
 setTheme();toggle.addEventListener('click',()=>{light=!light;setTheme();try{localStorage.setItem('portfolio-theme',light?'light':'dark');}catch{}});
-const motion=document.querySelector('#motion');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=reduced.matches;
-function setMotion(){document.body.classList.toggle('motion-paused',paused);motion.textContent=paused?'Resume motion':'Pause motion';motion.setAttribute('aria-pressed',String(paused));motion.hidden=reduced.matches;}
-setMotion();motion.addEventListener('click',()=>{paused=!paused;setMotion();});
-reduced.addEventListener('change',()=>{paused=reduced.matches;setMotion();});
