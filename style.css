@@ -124,11 +124,12 @@ body.motion-paused .beam,body.motion-paused .scan { animation-play-state:paused;
 .archive-intro h1{font-size:clamp(38px,7vw,128px);line-height:.9;letter-spacing:-.075em;margin:0;font-weight:900}
 .masthead p { margin:0; color:var(--muted); font-size:clamp(13px,1.1vw,17px); line-height:1.4; text-wrap:balance; }
 .masthead nav { flex-shrink:0; white-space:nowrap; }
-@media(max-width:600px){
-  .masthead { padding:10px 0; }
-  .masthead nav { display:grid; grid-template-columns:auto auto; gap:0 12px; }
-  .masthead nav a { display:flex; align-items:center; min-height:34px; }
-  .masthead #theme { grid-column:1/-1; text-align:right; border:0; padding:6px 0; }
+@media(max-width:760px){
+  .masthead { min-height:60px; }
+  .masthead p { display:none; }
+  .masthead nav { width:100%; gap:20px; }
+  .masthead nav a { display:inline-flex; align-items:center; gap:4px; min-height:44px; }
+  .masthead #theme { margin-left:auto; min-height:44px; border:0; padding:0; }
 }
 @media(max-width:760px){.archive-intro{align-items:flex-start;flex-direction:column;gap:16px}.archive-intro h1{font-size:clamp(35px,8.5vw,70px)}}
 
