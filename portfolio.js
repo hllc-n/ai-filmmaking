@@ -1,7 +1,7 @@
 'use strict';
 const entries = window.REELS.filter(r => r.src);
-const feature = entries.find(r => r.featured) || entries[0];
-const remaining = entries.filter(r => r !== feature);
+const recent = entries.filter(r => r.featured);
+const remaining = entries.filter(r => !r.featured);
 const make = (name, cls, text) => {const e=document.createElement(name); if(cls)e.className=cls; if(text)e.textContent=text; return e;};
 function reel(r){
   const portrait=r.ratio==='9:16';
@@ -88,18 +88,19 @@ const empty=document.querySelector('#empty-category');
 const count=document.querySelector('#count');
 const filters=[...document.querySelectorAll('.filter')];
 const cards=new Map(entries.map(r=>[r.id,reel(r)]));
-if(feature)document.querySelector('#featured').append(cards.get(feature.id));
+const featured = document.querySelector('#featured');
+recent.forEach(r=>featured.append(cards.get(r.id)));
 remaining.forEach(r=>grid.append(cards.get(r.id)));
 function filterWork(group){
   const matches=r=>group==='all'||r.group===group;
-  const showFeature=Boolean(group==='all'&&feature&&matches(feature));
-  if(feature){
-    const featureCard=cards.get(feature.id);
-    if(group==='commercials'&&matches(feature)){
-      const next=entries.slice(entries.indexOf(feature)+1).find(r=>r.group===group);
-      grid.insertBefore(featureCard,next?cards.get(next.id):null);
-    }else{
-      document.querySelector('#featured').append(featureCard);
+  const showFeature=group==='all' && recent.length>0;
+  for(const film of recent){
+    const card=cards.get(film.id);
+    if(!showFeature && matches(film)){
+      const next=entries.slice(entries.indexOf(film)+1).find(r=>!r.featured && matches(r));
+      grid.insertBefore(card,next?cards.get(next.id):null);
+    }else if(showFeature && card.parentNode!==featured){
+      featured.append(card);
     }
   }
   featureSection.hidden=!showFeature;
@@ -108,7 +109,7 @@ function filterWork(group){
     const card=cards.get(r.id),show=matches(r);
     card.hidden=!show;
     if(!show)card.querySelector('video').pause();
-    if(show && !(showFeature && r===feature))visible++;
+    if(show && !(showFeature && r.featured))visible++;
   });
   const selected=filters.find(b=>b.dataset.filter===group);
   filters.forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));

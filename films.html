@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#090909">
 <title>Jean De Oliveira | AI Filmmaking</title>
 <link rel="stylesheet" href="style.css?v=13">
-<script src="reels.js?v=27" defer></script>
-<script src="portfolio.js?v=9" defer></script>
+<script src="reels.js?v=28" defer></script>
+<script src="portfolio.js?v=10" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -22,15 +22,15 @@
   </section>
   <div id="selected" class="filters" role="group" aria-label="Filter selected work">
     <button type="button" class="filter" data-filter="all" aria-pressed="true">All work</button>
-    <button type="button" class="filter" data-filter="showreels" aria-pressed="false">Showreels</button>
+    <button type="button" class="filter" data-filter="showreels" aria-pressed="false">Showreel</button>
     <button type="button" class="filter" data-filter="commercials" aria-pressed="false">Commercials</button>
     <button type="button" class="filter" data-filter="ugc" aria-pressed="false">UGC &amp; VSL</button>
     <button type="button" class="filter" data-filter="narrative" aria-pressed="false">Narrative</button>
     <button type="button" class="filter" data-filter="cinematic" aria-pressed="false">Fragments</button>
   </div>
   <section id="featured-section" class="programme" aria-labelledby="featured-heading">
-    <div class="section-heading"><h2 id="featured-heading">Featured compilation</h2><span class="mono">Perfume / Spec work</span></div>
-    <div id="featured"></div>
+    <div class="section-heading"><h2 id="featured-heading">Recent work</h2></div>
+    <div id="featured" style="display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,6vw,100px)"></div>
   </section>
   <section id="collection" class="programme" aria-labelledby="collection-heading">
     <div class="section-heading"><h2 id="collection-heading">Selected work</h2><span id="count" class="mono" aria-live="polite"></span></div>
