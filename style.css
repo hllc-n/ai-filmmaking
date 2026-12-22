@@ -13,7 +13,7 @@ button { font:inherit; color:inherit; cursor:pointer; }
 a:focus-visible, button:focus-visible, video:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
 .wrap { max-width:1920px; margin:auto; padding-inline:var(--gutter); }
 .mono { font-family:var(--mono); font-size:11px; line-height:1.5; text-transform:uppercase; letter-spacing:.075em; font-weight:400; }
-.masthead { display:flex; align-items:center; justify-content:space-between; min-height:84px; border-bottom:1px solid var(--line); gap:15px; }
+.masthead { display:flex; align-items:center; justify-content:flex-end; min-height:84px; border-bottom:1px solid var(--line); gap:15px; }
 .brand { font-size:15px; font-weight:800; letter-spacing:-.025em; line-height:1.1; }
 .brand span { display:block; font-family:var(--mono); font-weight:400; font-size:9px; color:var(--muted); letter-spacing:.055em; margin-top:7px; }
 nav { display:flex; align-items:center; gap:24px; font-family:var(--mono); font-size:11px; letter-spacing:.025em; text-transform:uppercase; }
@@ -134,9 +134,3 @@ body.motion-paused .beam,body.motion-paused .scan { animation-play-state:paused;
 .cv-links a:hover{color:var(--accent);border-color:var(--accent)}
 @media(max-width:760px){.about{grid-template-columns:1fr;gap:24px;scroll-margin-top:130px} nav .about-link{display:block}}
 
-@media (max-width:380px) {
-  .masthead { gap:8px; }
-  .masthead nav { gap:8px; font-size:10px; }
-  .masthead #theme { padding-left:8px; }
-  .masthead .brand span { font-size:8px; letter-spacing:.02em; }
-}
