@@ -33,7 +33,8 @@ header,footer{text-shadow:0 1px 3px #000;color:#c5c6bf;display:flex;justify-cont
   }
   @media(max-width:680px){
     footer{flex-direction:column;align-items:flex-start;gap:5px}
-    .signal{align-self:flex-end}
+    .signal{text-align:left}
+    .signal::after{inset:0 auto auto 0}
   }
   @media(max-width:350px){footer{font-size:8px;letter-spacing:.025em}}
   @media(prefers-reduced-motion:reduce){.signal[data-message]::after{animation:none}}
