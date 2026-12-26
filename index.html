@@ -6,9 +6,12 @@
 <meta name="description" content="AI filmmaking by hllc_n.">
 <meta name="theme-color" content="#050505">
 <title>hllc_n | AI Filmmaking</title>
-<link rel="stylesheet" href="entrance.css?v=7">
-<script defer src="entrance.js?v=7"></script>
+<link rel="stylesheet" href="entrance.css?v=8">
+<script defer src="entrance.js?v=8"></script>
 <script>
+  // Prevent a flash of the trailer before the deferred script starts.
+  document.documentElement.classList.add('starting');
+  setTimeout(()=>document.documentElement.classList.remove('starting'),1800);
   // Preserve direct links to films shared before the archive acquired its own page.
   if(location.hash && location.hash!=='#top') location.replace('films.html'+location.hash);
 </script>
@@ -27,6 +30,7 @@
     <button class="hold" type="button" hidden>Pause signal</button>
     <div class="signal" role="img" aria-label="Unauthorised transmission / Channel 83">Unauthorised transmission / Ch. 83</div>
   </footer>
+  <div id="start" hidden><video muted playsinline preload="none" aria-hidden="true"></video><button id="listen">SOUND ON</button><button id="skip">SKIP ↗</button></div>
 </main>
 </body>
 </html>

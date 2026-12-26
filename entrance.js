@@ -13,6 +13,43 @@ const messages=[
 // Replace this silent loop independently of the complete portfolio films.
 const trailer='videos/trailer.mp4';
 let timer, next=0, navigation, audio;
+const panel=document.querySelector('#start'),clip=panel.querySelector('video'),listen=document.querySelector('#listen'),page=document.body,mark=document.querySelector('.wordmark');
+let seen=false,raf,timeout;
+try{seen=sessionStorage.getItem('ch83.06')==='1'}catch{}
+function place(){panel.style.setProperty('--cy',mark.getBoundingClientRect().top+mark.offsetHeight/2-panel.getBoundingClientRect().top+'px')}
+function finish(){
+ if(panel.hidden)return;
+ cancelAnimationFrame(raf);clearTimeout(timeout);clip.pause();panel.hidden=true;
+ clip.onerror=clip.onended=null;clip.removeAttribute('src');clip.load();
+ page.classList.remove('opening','settle');page.style.removeProperty('--fade');
+ document.querySelectorAll('header,.entrance-content,footer').forEach(el=>el.inert=false);
+ window.removeEventListener('resize',place);schedule();
+}
+function introFrame(t){
+ if(t>=3.5&&!page.classList.contains('settle')){
+  page.classList.add('settle');schedule();
+ }
+ page.style.setProperty('--fade',Math.min(1,Math.max(0,t-4)));
+ panel.style.visibility=t>=4?'hidden':'visible';
+}
+function step(){if(!panel.hidden){introFrame(clip.currentTime);raf=requestAnimationFrame(step)}}
+function begin(){
+ if(seen||reduced.matches||location.hash)return;
+ try{sessionStorage.setItem('ch83.06','1')}catch{}
+ panel.hidden=false;page.classList.add('opening');
+ document.querySelectorAll('header,.entrance-content,footer').forEach(el=>el.inert=true);
+ place();window.addEventListener('resize',place);
+ clip.muted=true;clip.src='videos/channel83-intro.mp4';
+ panel.onclick=finish;
+ // Keep the five-second transmission within a bounded loading window.
+
+ listen.onclick=e=>{e.stopPropagation();clip.muted=!clip.muted;listen.textContent=clip.muted?'SOUND ON':'MUTE'};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')finish()});
+ reduced.addEventListener('change',finish);window.addEventListener('pagehide',finish);
+ clip.onended=clip.onerror=finish;timeout=setTimeout(finish,7000);
+ clip.play().then(step).catch(finish);
+}
+
 let paused=false;
 const film=document.createElement('video');
 film.muted=true;
@@ -35,6 +72,7 @@ film.addEventListener('error',()=>{
   hold.hidden=true;
 });
 function schedule(){
+  if(!panel.hidden && !page.classList.contains('settle'))return;
   clearTimeout(timer);
   delete signal.dataset.message;
   screenLayer.classList.remove('interrupted');
@@ -59,6 +97,8 @@ function schedule(){
 }
 document.addEventListener('visibilitychange',schedule);
 reduced.addEventListener('change',schedule);
+begin();
+document.documentElement.classList.remove('starting');
 schedule();
 
 // Synthesise a small relay click, filtered snow and a decaying flyback tone.
