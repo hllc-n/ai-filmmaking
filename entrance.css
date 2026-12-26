@@ -7,7 +7,7 @@ body{margin:0;background:#050505;color:var(--ink);font-family:Arial,Helvetica,sa
 .screen-frame{position:absolute;inset:var(--bezel);border:1px solid #ffffff38;border-radius:var(--corner);box-shadow:inset 0 0 18px #0009;pointer-events:none}
 header,footer{text-shadow:0 1px 3px #000;color:#c5c6bf;display:flex;justify-content:space-between;align-items:center;gap:14px;font:11px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase}
 .entrance-content{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(28px,6vh,70px);padding:30px 0}
-.wordmark{font-size:clamp(48px,13vw,200px);letter-spacing:-.08em;line-height:.9;margin:0;font-weight:900;color:var(--ink);filter:drop-shadow(1px 0 #f1e4dc22) drop-shadow(-1px 0 #acd7cf22);text-align:center}
+.wordmark{font-size:clamp(48px,13vw,200px);letter-spacing:-.08em;line-height:.9;margin:0;font-weight:900;color:var(--ink);filter:drop-shadow(1px 0 transparent) drop-shadow(-1px 0 transparent);text-align:center}
 .wordmark img{display:block;width:min(78vw,1000px);height:auto;max-height:46vh;object-fit:contain}
 .enter{display:flex;align-items:center;justify-content:space-between;gap:clamp(38px,9vw,100px);padding:16px 19px;background:#05050599;border:1px solid #aaa;color:var(--ink);text-decoration:none;font:12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.1em;transition:background .2s,color .2s,border .2s}
 .enter span{font-size:17px}
