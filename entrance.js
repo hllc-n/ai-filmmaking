@@ -12,7 +12,7 @@ const messages=[
 ];
 // Replace this silent loop independently of the complete portfolio films.
 const trailer='videos/trailer.mp4';
-let timer, next=0, navigation, audio;
+let timer, next=0, navigation, activeSound;
 const panel=document.querySelector('#start'),clip=panel.querySelector('video'),listen=document.querySelector('#listen'),page=document.body,mark=document.querySelector('.wordmark');
 let raf,timeout;
 function place(){panel.style.setProperty('--cy',mark.getBoundingClientRect().top+mark.offsetHeight/2-panel.getBoundingClientRect().top+'px')}
@@ -104,80 +104,56 @@ begin();
 document.documentElement.classList.remove('starting');
 schedule();
 
-// Synthesise a small relay click, filtered snow and a decaying flyback tone.
-function switchSound(tuner){
-  const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio)return;
-  audio=new Audio({latencyHint:'interactive'});
-  audio.resume().catch(()=>{});
-  const t=audio.currentTime;
-  function envelope(source,at,peak,duration){
-    const gain=audio.createGain();
-    gain.gain.value=0;
-    gain.gain.setValueAtTime(0,t+at);
-    gain.gain.linearRampToValueAtTime(peak,t+at+.003);
-    gain.gain.exponentialRampToValueAtTime(.00001,t+at+duration);
-    source.connect(gain).connect(audio.destination);
-  }
-  function tone(start,end,at,level,duration){
-    const osc=audio.createOscillator();
-    osc.frequency.setValueAtTime(start,t+at);
-    osc.frequency.exponentialRampToValueAtTime(end,t+at+duration);
-    envelope(osc,at,level,duration);
-    osc.start(t+at);
-    osc.stop(t+at+duration);
-  }
-  const noise=audio.createBuffer(1,Math.ceil(audio.sampleRate*.24),audio.sampleRate);
-  const samples=noise.getChannelData(0);
-  for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
-  const snow=audio.createBufferSource();
-  snow.buffer=noise;
-  const filter=audio.createBiquadFilter();
-  filter.type='bandpass';
-  filter.frequency.setValueAtTime(3200,t);
-  filter.frequency.exponentialRampToValueAtTime(740,t+.21);
-  snow.connect(filter);
-  if(tuner){
-    // Spring releasing, two teeth of the dial and a heavier latch.
-    filter.frequency.setValueAtTime(1750,t);
-    filter.frequency.exponentialRampToValueAtTime(920,t+.13);
-    for(const [at,pitch,weight] of [[0,1.2,.62],[.048,1,.76],[.111,.79,1]]){
-      envelope(filter,at,.21*weight,.029);
-      tone(1280*pitch,670*pitch,at,.042*weight,.023);
-      tone(342*pitch,197*pitch,at+.002,.106*weight,.062);
-      tone(156*pitch,102*pitch,at+.005,.066*weight,.076);
-    }
-    snow.start(t);
-    return;
-  }
-  envelope(filter,0,.24,.046);
-  envelope(filter,.044,.095,.185);
-  snow.start(t);
-  tone(460,84,0,.105,.087);
-  tone(230,96,.026,.05,.056);
-  tone(5900,2650,.123,.012,.135);
-}
+// Preload the original relay and tuner effects so they can play directly from a click.
+const switchSounds = {
+  enter: new Audio('audio/enter.wav'),
+  about: new Audio('audio/about.wav')
+};
+for(const sound of Object.values(switchSounds))sound.preload='auto';
 function restore(){
   clearTimeout(navigation);
   navigation=undefined;
   document.body.classList.remove('switch-off');
-  if(audio){audio.close().catch(()=>{});audio=null;}
+  if(activeSound){
+    activeSound.onended=null;
+    activeSound.onerror=null;
+    activeSound.pause();
+    activeSound=null;
+  }
   schedule();
 }
 function activate(event){
   const link=event.currentTarget;
   const tuner=link!==enter;
   if(event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey ||
-     event.shiftKey || event.altKey || reduced.matches)return;
+     event.shiftKey || event.altKey)return;
   event.preventDefault();
   if(navigation)return;
-  navigation=setTimeout(()=>{
+  clearTimeout(timer);
+  const effect=switchSounds[tuner?'about':'enter'];
+  activeSound=effect;
+  let left=false;
+  function leave(){
+    if(left)return;
+    left=true;
+    clearTimeout(navigation);
+    effect.onended=null;
+    effect.onerror=null;
     location.assign(link.href);
     navigation=setTimeout(restore,1500);
-  },tuner?220:300);
-  clearTimeout(timer);
-  if(!tuner)document.body.classList.add('switch-off');
-  try{switchSound(tuner);}catch{} // Keep navigation working even without audio.
+  }
+  // Play within the click's user gesture, and wait for the full effect before leaving.
+  // The fallback still navigates if audio is blocked or cannot load.
+  navigation=setTimeout(leave,1200);
+  if(!tuner && !reduced.matches)document.body.classList.add('switch-off');
+  effect.currentTime=0;
+  effect.onended=leave;
+  effect.onerror=leave;
+  effect.play().catch(()=>{
+    if(left)return;
+    clearTimeout(navigation);
+    navigation=setTimeout(leave,tuner?220:300);
+  });
 }
 enter.addEventListener('click',activate);
 document.querySelector('.about-entry').addEventListener('click',activate);
